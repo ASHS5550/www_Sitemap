@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>網站導覽 ─ 國立高雄師範大學附屬高級中學</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:     #1a4f8a;
+      --blue-mid: #2563a8;
+      --blue-lt:  #ddeaf8;
+      --gold:     #c8960c;
+      --gold-lt:  #fdf3d8;
+      --green:    #1e7d4f;
+      --green-lt: #d6f0e3;
+      --red:      #b52828;
+      --red-lt:   #fde8e8;
+      --purple:   #6b3fa0;
+      --purple-lt:#ede5f8;
+      --gray:     #4b5563;
+      --gray-lt:  #f3f4f6;
+      --border:   #d1d5db;
+      --text:     #1f2937;
+      --white:    #ffffff;
+    }
+
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: #f0f4f9;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: var(--blue-mid); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, var(--blue) 0%, #0d3360 100%);
+      color: var(--white);
+      padding: 36px 24px 28px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    header .school-name {
+      font-size: clamp(1.1rem, 3vw, 1.45rem);
+      font-weight: 400;
+      opacity: .85;
+      letter-spacing: .05em;
+      margin-bottom: 6px;
+    }
+    header h1 {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    header .subtitle {
+      margin-top: 10px;
+      font-size: .95rem;
+      opacity: .7;
+    }
+
+    /* ── Legend ── */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      justify-content: center;
+      padding: 18px 24px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      font-size: .82rem;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-l1  { background: var(--blue); }
+    .dot-l2  { background: var(--blue-mid); }
+    .dot-l3  { background: var(--gray); }
+    .dot-new { background: var(--gold); }
+    .dot-req { background: var(--red); }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 16px 60px;
+    }
+
+    /* ── Notice banner ── */
+    .notice {
+      background: var(--gold-lt);
+      border: 1px solid #e0b840;
+      border-left: 5px solid var(--gold);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 32px;
+      font-size: .88rem;
+      color: #5a3e00;
+    }
+    .notice strong { color: var(--gold); }
+
+    /* ── Section grid ── */
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-header {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .card-num {
+      font-size: .78rem;
+      opacity: .75;
+      margin-left: auto;
+      background: rgba(255,255,255,.2);
+      padding: 2px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    /* colour themes */
+    .theme-blue   .card-header { background: var(--blue); }
+    .theme-teal   .card-header { background: #0e7490; }
+    .theme-navy   .card-header { background: #2d4a7a; }
+    .theme-green  .card-header { background: var(--green); }
+    .theme-gold   .card-header { background: #9a6f00; }
+    .theme-purple .card-header { background: var(--purple); }
+    .theme-red    .card-header { background: var(--red); }
+    .theme-gray   .card-header { background: var(--gray); }
+
+    .card-body { padding: 14px 18px 18px; }
+
+    /* ── L2 group ── */
+    .l2-group { margin-bottom: 10px; }
+    .l2-group:last-child { margin-bottom: 0; }
+
+    .l2-label {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--blue-mid);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    /* ── Item list ── */
+    .item-list { list-style: none; padding: 0; }
+    .item-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 3px 0;
+      font-size: .88rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .item-list li:last-child { border-bottom: none; }
+
+    .item-list li::before {
+      content: "›";
+      color: var(--border);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ── Sub-items (L3) ── */
+    .item-list .sub-items {
+      list-style: none;
+      padding: 0 0 2px 14px;
+      width: 100%;
+    }
+    .item-list .sub-items li {
+      font-size: .82rem;
+      color: var(--gray);
+      border-bottom: none;
+      padding: 2px 0;
+    }
+    .item-list .sub-items li::before {
+      content: "–";
+      color: #ccc;
+    }
+
+    /* ── Tags ── */
+    .tag {
+      font-size: .68rem;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-new {
+      background: var(--gold-lt);
+      color: #7a5500;
+      border: 1px solid #e0c050;
+    }
+    .tag-req {
+      background: var(--red-lt);
+      color: var(--red);
+      border: 1px solid #f0a0a0;
+    }
+    .tag-move {
+      background: var(--green-lt);
+      color: var(--green);
+      border: 1px solid #80d0a0;
+    }
+
+    /* ── Footer block ── */
+    .footer-block {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      margin-top: 20px;
+      overflow: hidden;
+    }
+    .footer-block .card-header { background: #374151; }
+    .footer-block .card-body {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px 18px;
+    }
+    .footer-chip {
+      background: var(--gray-lt);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: .83rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── Audience banner ── */
+    .audience-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .audience-btn {
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(0,0,0,.12);
+    }
+    .audience-btn small { display: block; font-size: .72rem; font-weight: 400; margin-top: 4px; opacity: .85; }
+    .ab-student  { background: var(--blue); }
+    .ab-parent   { background: var(--green); }
+    .ab-staff    { background: #5b21b6; }
+    .ab-visitor  { background: #c05621; }
+
+    /* ── Breadcrumb / page note ── */
+    .page-note {
+      text-align: center;
+      font-size: .8rem;
+      color: #9ca3af;
+      margin-top: 40px;
+    }
+
+    /* ── Section heading ── */
+    .section-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 28px 0 14px;
+      padding-left: 10px;
+      border-left: 4px solid var(--gold);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .section-grid { grid-template-columns: 1fr; }
+      .audience-bar { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: white; }
+      header { background: var(--blue) !important; -webkit-print-color-adjust: exact; }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="school-name">國立高雄師範大學附屬高級中學</p>
+  <h1>網站導覽</h1>
+  <p class="subtitle">Site Map ／ 更新日期：2026 年 4 月</p>
+</header>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-item"><span class="dot dot-l1"></span> 第一層主選單</div>
+  <div class="legend-item"><span class="dot dot-l2"></span> 第二層次選單</div>
+  <div class="legend-item"><span class="dot dot-l3"></span> 第三層細項</div>
+  <div class="legend-item"><span class="dot dot-new"></span>
+    <span class="tag tag-new">建議新增</span> 目前網站缺少的項目
+  </div>
+  <div class="legend-item"><span class="dot dot-req"></span>
+    <span class="tag tag-req">法規要求</span> 政府機關必備
+  </div>
+  <div class="legend-item">
+    <span class="tag tag-move">整合移入</span> 從其他區塊整合進來
+  </div>
+</div>
+
+<main>
+
+  <!-- Notice -->
+  <div class="notice">
+    <strong>規劃說明：</strong>本導覽依使用者類型（學生、家長、教職員、訪客）重新分流，
+    並將原本散落於「快速連結」的 30 項連結依性質歸入對應處室或專區，
+    提升資訊可尋性。標示 <span class="tag tag-new">建議新增</span> 的項目為高中官網通用必備，
+    標示 <span class="tag tag-req">法規要求</span> 的項目依政府網站規範應補齊。
+  </div>
+
+  <!-- Audience quick entry -->
+  <p class="section-heading">首頁建議設置「快速入口」區塊</p>
+  <div class="audience-bar">
+    <div class="audience-btn ab-student">
+      學生專區
+      <small>Students</small>
+    </div>
+    <div class="audience-btn ab-parent">
+      家長專區
+      <small>Parents</small>
+    </div>
+    <div class="audience-btn ab-staff">
+      教職員入口
+      <small>Staff</small>
+    </div>
+    <div class="audience-btn ab-visitor">
+      校外人士
+      <small>Visitors</small>
+    </div>
+  </div>
+
+  <!-- ── 主選單 ── -->
+  <p class="section-heading">主導覽選單（第一層 → 第二層 → 第三層）</p>
+  <div class="section-grid">
+
+    <!-- 1. 認識本校 -->
+    <div class="card theme-blue">
+      <div class="card-header">
+        <span class="card-icon">🏫</span>
+        <span class="card-title">1. 認識本校</span>
+        <span class="card-num">About Us</span>
+      </div>
+      <div class="card-body">
+        <ul class="item-list">
+          <li>
+            <span class="tag tag-new">建議新增</span> 校長的話
+          </li>
+          <li>學校簡介與沿革</li>
+          <li>校徽、校訓與校歌</li>
+          <li>校園地圖與設施</li>
+          <li>交通資訊</li>
+          <li>學校章則
+            <ul class="sub-items">
+              <li>校務章則</li>
+              <li>學生手冊</li>
+            </ul>
+          </li>
+          <li><span class="tag tag-new">建議新增</span> 聯絡我們</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2. 最新消息 -->
+    <div class="card theme-teal">
+      <div class="card-header">
+        <span class="card-icon">📢</span>
+        <span class="card-title">2. 最新消息</span>
+        <span class="card-num">News</span>
+      </div>
+      <div class="card-body">
+        <ul class="item-list">
+          <li>頭條消息</li>
+          <li>高中消息</li>
+          <li>國中消息</li>
+          <li>國小消息</li>
+          <li>考試與升學資訊</li>
+          <li>榮譽榜</li>
+          <li>校內競賽與活動</li>
+          <li>校外競賽與活動</li>
+          <li>家長通知欄 <span class="tag tag-new">建議新增</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3. 行政單位 -->
+    <div class="card theme-navy" style="grid-column: span 1;">
+      <div class="card-header">
+        <span class="card-icon">🏛️</span>
+        <span class="card-title">3. 行政單位</span>
+        <span class="card-num">Administration</span>
+      </div>
+      <div class="card-body">
+
+        <div class="l2-group">
+          <div class="l2-label">3-1 校長室</div>
+          <ul class="item-list">
+            <li>校長的話</li>
+            <li><span class="tag tag-move">整合移入</span> 重要會議記錄</li>
+            <li><span class="tag tag-move">整合移入</span> 內控說明書</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">3-2 教務處</div>
+          <ul class="item-list">
+            <li><span class="tag tag-move">整合移入</span> 課程計畫</li>
+            <li><span class="tag tag-move">整合移入</span> 正常教學說明</li>
+            <li><span class="tag tag-move">整合移入</span> 國際教育</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">3-3 學務處</div>
+          <ul class="item-list">
+            <li><span class="tag tag-move">整合移入</span> 性平教育</li>
+            <li><span class="tag tag-move">整合移入</span> 校外人士入校</li>
+            <li><span class="tag tag-move">整合移入</span> 戶外教育</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">3-4 總務處</div>
+          <ul class="item-list">
+            <li>設備與場地管理</li>
+            <li><span class="tag tag-move">整合移入</span> 環境教育</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">3-5 輔導室</div>
+          <ul class="item-list">
+            <li><span class="tag tag-move">整合移入</span> 本土語言教育</li>
+            <li>輔導資源</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">3-6 圖書館</div>
+          <ul class="item-list">
+            <li>圖書查詢系統</li>
+            <li>國中愛閱網</li>
+            <li>國小喜閱網</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">3-7 人事室</div>
+          <ul class="item-list">
+            <li>業務說明</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">3-8 主計室</div>
+          <ul class="item-list">
+            <li>業務說明</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 4. 教學單位 -->
+    <div class="card theme-green">
+      <div class="card-header">
+        <span class="card-icon">📚</span>
+        <span class="card-title">4. 教學單位</span>
+        <span class="card-num">Academics</span>
+      </div>
+      <div class="card-body">
+
+        <div class="l2-group">
+          <div class="l2-label">4-1 高中部各科</div>
+          <ul class="item-list">
+            <li>國文科</li>
+            <li>英語科</li>
+            <li>數學科</li>
+            <li>社會科</li>
+            <li>自然科</li>
+            <li>藝能科</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">4-2 國中部</div>
+          <ul class="item-list">
+            <li>各科教學</li>
+            <li>班級介紹</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">4-3 國小部</div>
+          <ul class="item-list">
+            <li>各科教學</li>
+            <li>班級介紹</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 5. 學生專區 -->
+    <div class="card theme-blue">
+      <div class="card-header">
+        <span class="card-icon">🎒</span>
+        <span class="card-title">5. 學生專區</span>
+        <span class="card-num">Students</span>
+      </div>
+      <div class="card-body">
+
+        <div class="l2-group">
+          <div class="l2-label">5-1 學習資源</div>
+          <ul class="item-list">
+            <li>高中學習歷程平台</li>
+            <li>國中學習扶助評量</li>
+            <li>圖書查詢系統</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">5-2 生活服務</div>
+          <ul class="item-list">
+            <li>費用領退款</li>
+            <li><span class="tag tag-move">整合移入</span> 平板借用</li>
+            <li><span class="tag tag-move">整合移入</span> 學生信箱</li>
+            <li><span class="tag tag-move">整合移入</span> 行事曆</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">5-3 校務系統</div>
+          <ul class="item-list">
+            <li>高中校務系統</li>
+            <li>國中校務系統</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">5-4 學生自治</div>
+          <ul class="item-list">
+            <li>學生會</li>
+            <li>學生議會</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">5-5 校園記憶</div>
+          <ul class="item-list">
+            <li><span class="tag tag-move">整合移入</span> 附中剪影</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 6. 家長專區 -->
+    <div class="card theme-green">
+      <div class="card-header">
+        <span class="card-icon">👨‍👩‍👧</span>
+        <span class="card-title">6. 家長專區</span>
+        <span class="card-num">Parents</span>
+      </div>
+      <div class="card-body">
+        <ul class="item-list">
+          <li>家長會</li>
+          <li><span class="tag tag-move">整合移入</span> 學校行事曆</li>
+          <li>學生手冊</li>
+          <li><span class="tag tag-new">建議新增</span> 費用繳納說明</li>
+          <li><span class="tag tag-move">整合移入</span> 校外人士入校辦法</li>
+          <li><span class="tag tag-move">整合移入</span> 特約診所</li>
+          <li><span class="tag tag-new">建議新增</span> 常見問題 FAQ</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 7. 教職員專區 -->
+    <div class="card theme-purple">
+      <div class="card-header">
+        <span class="card-icon">👩‍🏫</span>
+        <span class="card-title">7. 教職員專區</span>
+        <span class="card-num">Staff</span>
+      </div>
+      <div class="card-body">
+
+        <div class="l2-group">
+          <div class="l2-label">7-1 行政系統入口</div>
+          <ul class="item-list">
+            <li>雲端差勤系統</li>
+            <li>電子公文系統</li>
+            <li>網路請購系統</li>
+            <li>財產管理系統</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">7-2 校務系統</div>
+          <ul class="item-list">
+            <li>高中校務系統
+              <ul class="sub-items">
+                <li>操作說明文件</li>
+              </ul>
+            </li>
+            <li>國中校務系統
+              <ul class="sub-items">
+                <li>操作說明文件</li>
+              </ul>
+            </li>
+            <li>國小成績系統</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">7-3 服務申請</div>
+          <ul class="item-list">
+            <li><span class="tag tag-move">整合移入</span> 設備報修</li>
+            <li><span class="tag tag-move">整合移入</span> 場地預約</li>
+            <li><span class="tag tag-move">整合移入</span> 戶外教育文件</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">7-4 信箱與通訊</div>
+          <ul class="item-list">
+            <li><span class="tag tag-move">整合移入</span> 教師信箱</li>
+            <li><span class="tag tag-move">整合移入</span> 教育雲端</li>
+          </ul>
+        </div>
+
+        <div class="l2-group">
+          <div class="l2-label">7-5 在職進修</div>
+          <ul class="item-list">
+            <li><span class="tag tag-move">整合移入</span> 公務員終身學習</li>
+            <li><span class="tag tag-move">整合移入</span> 資通安全教育訓練</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 8. 協力單位 -->
+    <div class="card theme-gold">
+      <div class="card-header">
+        <span class="card-icon">🤝</span>
+        <span class="card-title">8. 協力單位</span>
+        <span class="card-num">Partners</span>
+      </div>
+      <div class="card-body">
+        <ul class="item-list">
+          <li>教師會</li>
+          <li>家長會</li>
+          <li>學生會</li>
+          <li>學生議會</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /section-grid -->
+
+  <!-- ── Footer links ── -->
+  <p class="section-heading">頁尾固定連結（Footer）</p>
+  <div class="footer-block">
+    <div class="card-header" style="background:#374151;">
+      <span class="card-icon" style="font-size:1.1rem;">📄</span>
+      <span class="card-title">頁尾必備連結</span>
+    </div>
+    <div class="card-body">
+      <span class="footer-chip">
+        <span class="tag tag-req">法規要求</span> 無障礙宣告
+      </span>
+      <span class="footer-chip">
+        <span class="tag tag-req">法規要求</span> 隱私權政策
+      </span>
+      <span class="footer-chip">
+        <span class="tag tag-new">建議新增</span> 網站導覽頁（本頁）
+      </span>
+      <span class="footer-chip">
+        <span class="tag tag-new">建議新增</span> 著作權聲明
+      </span>
+      <span class="footer-chip">政府電子採購網</span>
+      <span class="footer-chip">空氣品質監測網</span>
+      <span class="footer-chip">165 反詐騙宣導</span>
+      <span class="footer-chip">交通安全入口網</span>
+      <span class="footer-chip">綠色生活資訊網</span>
+      <span class="footer-chip">身心障礙者權利公約</span>
+      <span class="footer-chip">防制藥物濫用網</span>
+    </div>
+  </div>
+
+  <!-- ── Summary table ── -->
+  <p class="section-heading">調整摘要</p>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:.85rem;background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07);">
+      <thead>
+        <tr style="background:var(--blue);color:white;">
+          <th style="padding:10px 14px;text-align:left;">項目</th>
+          <th style="padding:10px 14px;text-align:center;">現況</th>
+          <th style="padding:10px 14px;text-align:center;">建議</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #eee;">
+          <td style="padding:9px 14px;">主選單數量</td>
+          <td style="text-align:center;padding:9px;">6 個</td>
+          <td style="text-align:center;padding:9px;font-weight:700;color:var(--green);">8 個</td>
+        </tr>
+        <tr style="background:#fafafa;border-bottom:1px solid #eee;">
+          <td style="padding:9px 14px;">「行政系統」定位</td>
+          <td style="text-align:center;padding:9px;">主選單（混用）</td>
+          <td style="text-align:center;padding:9px;font-weight:700;color:var(--green);">移入「教職員專區」</td>
+        </tr>
+        <tr style="border-bottom:1px solid #eee;">
+          <td style="padding:9px 14px;">「最新消息」入口</td>
+          <td style="text-align:center;padding:9px;">無主選單入口</td>
+          <td style="text-align:center;padding:9px;font-weight:700;color:var(--green);">獨立為第 2 主選單</td>
+        </tr>
+        <tr style="background:#fafafa;border-bottom:1px solid #eee;">
+          <td style="padding:9px 14px;">「家長專區」</td>
+          <td style="text-align:center;padding:9px;">不存在</td>
+          <td style="text-align:center;padding:9px;font-weight:700;color:var(--gold);">新增為第 6 主選單</td>
+        </tr>
+        <tr style="border-bottom:1px solid #eee;">
+          <td style="padding:9px 14px;">快速連結散落項目（30 項）</td>
+          <td style="text-align:center;padding:9px;">集中於首頁連結區</td>
+          <td style="text-align:center;padding:9px;font-weight:700;color:var(--green);">依性質分散歸入各頁</td>
+        </tr>
+        <tr style="background:#fafafa;border-bottom:1px solid #eee;">
+          <td style="padding:9px 14px;">無障礙宣告</td>
+          <td style="text-align:center;padding:9px;">缺少</td>
+          <td style="text-align:center;padding:9px;font-weight:700;color:var(--red);">頁尾補齊（法規要求）</td>
+        </tr>
+        <tr style="border-bottom:1px solid #eee;">
+          <td style="padding:9px 14px;">隱私權政策</td>
+          <td style="text-align:center;padding:9px;">缺少</td>
+          <td style="text-align:center;padding:9px;font-weight:700;color:var(--red);">頁尾補齊（法規要求）</td>
+        </tr>
+        <tr style="background:#fafafa;">
+          <td style="padding:9px 14px;">校務系統重複出現</td>
+          <td style="text-align:center;padding:9px;">行政系統＋學生園地各一份</td>
+          <td style="text-align:center;padding:9px;font-weight:700;color:var(--green);">依對象分入學生／教職員</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="page-note">
+    本網站導覽頁由 UX 規劃建議產出 ／ 國立高雄師範大學附屬高級中學
+    <br>如有疑問請洽學校資訊組
+  </p>
+
+</main>
+
+</body>
+</html>
